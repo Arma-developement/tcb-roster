@@ -264,7 +264,7 @@ function tcbp_public_archive_commendations() {
 	// sub-field (e.g. "patrol") is picked up automatically once a matching term exists - no code
 	// change needed here, unlike the previous hardcoded per-group lists.
 	$mention_in_despatches = tcbp_public_commendation_names_from_terms( tcbp_public_commendation_group_terms( 'mention_in_despatches' ) );
-	$leadership            = tcbp_public_commendation_names_from_terms( tcbp_public_commendation_group_terms( 'leadership_commendations', array( 'troop', 'section', 'fireteam', 'patrol', 'asset' ) ) );
+	$leadership            = tcbp_public_commendation_names_from_terms( tcbp_public_commendation_group_terms( 'leadership_commendations', array( 'troop', 'troop2ic', 'section', 'fireteam', 'patrol', 'asset' ) ) );
 	$mission_creation      = tcbp_public_commendation_names_from_terms( tcbp_public_commendation_group_terms( 'mission_creation', tcbp_public_commendation_mission_creation_order() ) );
 
 	// Build a list of awards titles and recipients, dynamically from the service records.
@@ -556,7 +556,7 @@ function tcbp_public_commendation_descriptions() {
 	// still show, just sorted after the listed ones, so a newly added commendation isn't
 	// silently dropped while waiting to be placed.
 	$manual_order = array(
-		'leadership_commendations' => array( 'troop', 'section', 'fireteam', 'patrol', 'asset' ),
+		'leadership_commendations' => array( 'troop', 'troop2ic', 'section', 'fireteam', 'patrol', 'asset' ),
 	);
 
 	$groups = array( 'campaign_medals', 'leadership_commendations', 'mention_in_despatches', 'mission_creation', 'community_awards', 'meetups' );

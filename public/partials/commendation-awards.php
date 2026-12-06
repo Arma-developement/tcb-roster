@@ -93,6 +93,7 @@ function tcbp_public_commendation_award_guess_leadership_type( $slot_name ) {
 
 	$patterns = array(
 		'troop commander'  => 'troop',
+		'troop 2ic'        => 'troop2ic',
 		'section leader'   => 'section',
 		'squad leader'     => 'section',
 		'fire team leader' => 'fireteam',
@@ -244,7 +245,7 @@ function tcbp_public_award_commendations() {
 		'leadership'            => array(
 			'label' => 'Leadership Commendations',
 			'group' => 'leadership_commendations',
-			'order' => array( 'troop', 'section', 'fireteam', 'patrol', 'asset' ),
+			'order' => array( 'troop', 'troop2ic', 'section', 'fireteam', 'patrol', 'asset' ),
 		),
 		'mention_in_despatches' => array(
 			'label' => 'Mention in Despatches',
