@@ -142,13 +142,27 @@ function tcbp_public_mission_briefing() {
 
 	echo '<div class="tcb_mission_briefing">';
 
-	echo '<h3>2 Mission</h3>';
+	echo '<h3>2 Intel</h3>';
+	// The same access check as the mission page. Intel sits above the cut-off below, so it needs
+	// testing here too.
+	$is_restricted = tcbp_public_mission_is_restricted_for_user( $post_id_, $user->roles );
+	if ( $is_restricted ) {
+		echo '<p class="info">Intel is not available for this mission</p>';
+	} else {
+		tcbp_public_briefing_l1( get_field( 'brief_intel', $post_id_ ) );
+	}
+
+	echo '</div>';
+
+	////////////////////////////
+
+	echo '<div class="tcb_mission_briefing">';
+
+	echo '<h3>3 Mission</h3>';
 	tcbp_public_briefing_l1( get_field( 'brief_mission', $post_id_ ) );
 
-	// Early out for subscribers on private missions.
-	$brief_mission_type_array = get_field( 'brief_mission_type', $post_id_ );
-	$brief_mission_type       = $brief_mission_type_array['value'];
-	if ( in_array( 'subscriber', $user->roles, true ) && in_array( $brief_mission_type, array( 'private', 'miniop', 'patrolop' ), true ) ) {
+	// Early out for subscribers blocked from this mission.
+	if ( $is_restricted ) {
 		echo '</div></div></div>';
 		return ob_get_clean();
 	}
@@ -159,37 +173,37 @@ function tcbp_public_mission_briefing() {
 
 	echo '<div class="tcb_mission_briefing">';
 
-	echo '<h3>3 Execution</h3>';
+	echo '<h3>4 Execution</h3>';
 
 	$brief_command_intent = get_field( 'brief_command_intent', $post_id_ );
 	if ( $brief_command_intent ) {
-		echo '<h4>3.1 Commander\'s Intent</h4>';
+		echo '<h4>4.1 Commander\'s Intent</h4>';
 		tcbp_public_briefing_l2( $brief_command_intent );
 	}
 
-	echo '<h4>3.2 CONOPS</h4>';
+	echo '<h4>4.2 CONOPS</h4>';
 
 	$brief_general_description = get_field( 'brief_general_description', $post_id_ );
 	tcbp_public_briefing_l2( $brief_general_description );
 
-	echo '<h5>3.2.1 Phasing</h5>';
+	echo '<h5>4.2.1 Phasing</h5>';
 	tcbp_public_briefing_l3( get_field( 'brief_plan', $post_id_ ) );
 
 	$brief_support_units = get_field( 'brief_support_units', $post_id_ );
 	if ( $brief_support_units ) {
-		echo '<h4>3.3 Tasks to Support Units</h4>';
+		echo '<h4>4.3 Tasks to Support Units</h4>';
 		tcbp_public_briefing_l2( $brief_support_units );
 	}
 
-	echo '<h4>3.4 Coordinating Instructions</h4>';
+	echo '<h4>4.4 Coordinating Instructions</h4>';
 
 	$brief_coordinating_instructions = get_field( 'brief_coordinating_instructions', $post_id_ );
 	tcbp_public_briefing_l2( $brief_coordinating_instructions );
 
-	echo '<h4>3.5 Actions On</h4>';
+	echo '<h4>4.5 Actions On</h4>';
 	tcbp_public_briefing_l2( get_field( 'brief_actions_on', $post_id_ ) . get_field( 'brief_actions_on_update', $post_id_ ) . '<p><a href="/information-centre/generic-actions-on/">SOP: Actions On</a></p>' );
 
-	echo '<h4>3.6 Rules of Engagement</h4>';
+	echo '<h4>4.6 Rules of Engagement</h4>';
 	tcbp_public_briefing_l2( get_field( 'brief_rules_of_engagement', $post_id_ ) . get_field( 'brief_rules_of_engagement_update', $post_id_ ) . '<p><a href="/information-centre/rules-of-engagement/">SOP: ROE<br></a></p>' );
 
 	echo '</div>';
@@ -198,40 +212,40 @@ function tcbp_public_mission_briefing() {
 
 	echo '<div class="tcb_mission_briefing">';
 
-	echo '<h3>4 Logistics</h3>';
+	echo '<h3>5 Logistics</h3>';
 	
-	echo '<h4>4.1 Material Logistics</h4>';
+	echo '<h4>5.1 Material Logistics</h4>';
 
-	echo '<h5>4.1.1 Supplies</h5>';
+	echo '<h5>5.1.1 Supplies</h5>';
 	tcbp_public_briefing_l3( get_field( 'brief_supplies', $post_id_ ) );
 
-	echo '<h5>4.1.2 Vehicles</h5>';
+	echo '<h5>5.1.2 Vehicles</h5>';
 	tcbp_public_briefing_l3( get_field( 'brief_vehicles', $post_id_ ) );
 
 	$brief_vehicles_r3p = get_field( 'brief_vehicles_r3p', $post_id_ );
 	if ( $brief_vehicles_r3p ) {
-		echo '<h5>4.1.3 Vehicles Service Support</h5>';
+		echo '<h5>5.1.3 Vehicles Service Support</h5>';
 		tcbp_public_briefing_l3( $brief_vehicles_r3p );
 	}
 
 	$brief_vehicles_repair = get_field( 'brief_vehicles_repair', $post_id_ );
 	if ( $brief_vehicles_repair ) {
-		echo '<h5>4.1.4 Vehicles BDR and Salvaging</h5>';
+		echo '<h5>5.1.4 Vehicles BDR and Salvaging</h5>';
 		tcbp_public_briefing_l3( $brief_vehicles_repair );
 	}
 
-	echo '<h5>4.1.5 Section Composition</h5>';
+	echo '<h5>5.1.5 Section Composition</h5>';
 	tcbp_public_briefing_l3( get_field( 'brief_section_composition', $post_id_ ) );
 
 
-	echo '<h4>4.2 Personnel Logistics</h4>';
+	echo '<h4>5.2 Personnel Logistics</h4>';
 
-	echo '<h5>4.2.1 Reinforcements</h5>';
+	echo '<h5>5.2.1 Reinforcements</h5>';
 	tcbp_public_briefing_l3( get_field( 'brief_reinforcements', $post_id_ ) );
 
 	$brief_medical = get_field( 'brief_medical', $post_id_ );
 	if ( $brief_medical ) {
-		echo '<h5>4.2.2 Medical Support</h5>';
+		echo '<h5>5.2.2 Medical Support</h5>';
 		tcbp_public_briefing_l3( $brief_medical );
 	}
 
@@ -241,12 +255,12 @@ function tcbp_public_mission_briefing() {
 
 	echo '<div class="tcb_mission_briefing">';
 
-	echo '<h3>5 Command and Signals</h3>';
+	echo '<h3>6 Command and Signals</h3>';
 	tcbp_public_briefing_l1( get_field( 'brief_command_and_signals', $post_id_ ) . '<p><a href="/information-centre/command-and-signals-acre/">SOP: C&S</a></p>' );
 
 	$brief_comms = get_field( 'brief_comms', $post_id_ );
 	if ( $brief_comms ) {
-		echo '<h5>5.1 Communications</h5>';
+		echo '<h5>6.1 Communications</h5>';
 		tcbp_public_briefing_l3( $brief_comms );
 	}
 
